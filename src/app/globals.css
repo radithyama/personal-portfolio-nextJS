@@ -151,6 +151,11 @@ main > section.walkthrough[data-moment="pinned-chapters"][data-moment]:not(.is-l
   min-height: 200svh;
 }
 
+/* The walkthrough's screenshots are wide app screens: crop from their top-left, where each app starts */
+main > section.walkthrough[data-moment="pinned-chapters"] .mo-pc__visual > img {
+  object-position: left top;
+}
+
 /* On a tablet the walkthrough's steps stack: the text, then its screen full width (16:9),
    which fills the section's two screens instead of thumbnail rows */
 @media (min-width: 640px) and (max-width: 1023px) {
