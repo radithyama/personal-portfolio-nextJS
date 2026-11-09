@@ -43,7 +43,7 @@ const html = `
           (s) => `<li class="mo-pc__step">
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.body)}</p>
-        <figure class="mo-pc__visual"><img src="${opt(s.image.src, 1080)}" srcset="${[640, 828, 1080, 1200].map((w) => `${opt(s.image.src, w)} ${w}w`).join(", ")}" sizes="(min-width: 1024px) 600px, (min-width: 640px) 80vw, 100vw" alt="${esc(s.alt)}" width="${s.image.width}" height="${s.image.height}" loading="lazy" decoding="async"></figure>
+        <figure class="mo-pc__visual"><img src="${opt(s.image.src, 1080)}" srcset="${[640, 828, 1080, 1200].map((w) => `${opt(s.image.src, w)} ${w}w`).join(", ")}" sizes="(min-width: 1024px) 600px, (min-width: 640px) 80vw, 100vw" alt="${esc(s.alt)}" width="${s.image.width}" height="${s.image.height}" loading="lazy" decoding="async" data-zoom data-zoom-tap data-zoom-src="${opt(s.image.src, 1920)}" data-zoom-width="${s.image.width}" data-zoom-height="${s.image.height}" style="cursor: zoom-in"></figure>
       </li>`
         )
         .join("")}

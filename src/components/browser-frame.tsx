@@ -10,6 +10,7 @@ export default function BrowserFrame({
   priority,
   crop,
   aspect = "aspect-[16/10]",
+  expandable = false,
   className,
 }: {
   src: StaticImageData;
@@ -21,8 +22,26 @@ export default function BrowserFrame({
   crop?: boolean;
   /** The crop's aspect classes, 16:10 by default */
   aspect?: string;
+  /** Click, tap or Enter opens the full screenshot (off inside a link, where a click follows the link) */
+  expandable?: boolean;
   className?: string;
 }) {
+  // the full capture for the overlay (components/image-zoom), from next/image's optimizer
+  const zoom = {
+    "data-zoom": "",
+    "data-zoom-src": `/_next/image?url=${encodeURIComponent(src.src)}&w=1920&q=80`,
+    "data-zoom-width": src.width,
+    "data-zoom-height": src.height,
+  };
+  const picture = crop ? (
+    <div className={cn("relative overflow-hidden", aspect)}>
+      <Image src={src} alt={alt} placeholder="blur" sizes={sizes} priority={priority} {...zoom}
+        className="h-full w-full cursor-zoom-in object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+    </div>
+  ) : (
+    <Image src={src} alt={alt} placeholder="blur" sizes={sizes} priority={priority} {...zoom} className="h-auto w-full cursor-zoom-in" />
+  );
+
   return (
     <div className={cn("overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900", className)}>
       <div className="flex h-8 items-center gap-1.5 border-b border-zinc-200 bg-white px-3 dark:border-zinc-800 dark:bg-zinc-950">
@@ -31,14 +50,11 @@ export default function BrowserFrame({
         <span className="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
         {url && <span className="ml-2 truncate text-xs text-zinc-600 dark:text-zinc-400">{url}</span>}
       </div>
-      {crop ? (
-        <div className={cn("relative overflow-hidden", aspect)}>
-          <Image src={src} alt={alt} placeholder="blur" sizes={sizes} priority={priority}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
-        </div>
-      ) : (
-        <Image src={src} alt={alt} placeholder="blur" sizes={sizes} priority={priority} className="h-auto w-full" />
-      )}
+      {expandable ? (
+        <button type="button" data-zoom-open aria-label={`View the full screenshot: ${alt}`} className="block w-full">
+          {picture}
+        </button>
+      ) : picture}
     </div>
   );
 }

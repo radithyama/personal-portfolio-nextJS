@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import Providers from "@/components/providers";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import ImageZoom from "@/components/image-zoom";
 import "./globals.css";
 
 const inter = Inter({subsets: ["latin"]});
@@ -52,6 +53,7 @@ export default function RootLayout({
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
+          <ImageZoom />
         </Providers>
       </body>
     </html>

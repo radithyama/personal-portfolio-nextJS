@@ -70,7 +70,7 @@ export default function ProjectDetail({
           </div>
         </header>
 
-        <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority
+        <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority expandable
           url={p.live.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           sizes="(min-width: 1024px) 976px, 100vw" className="enter-late mb-16" />
 
@@ -220,7 +220,7 @@ export default function ProjectDetail({
                     <h3 className="text-lg font-semibold">{g.title}</h3>
                     <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">{g.body}</p>
                   </div>
-                  <BrowserFrame src={g.image} alt={`${p.title}: ${g.title}`} sizes="(min-width: 1024px) 640px, 100vw" />
+                  <BrowserFrame src={g.image} alt={`${p.title}: ${g.title}`} expandable sizes="(min-width: 1024px) 640px, 100vw" />
                 </div>
               ))}
             </div>

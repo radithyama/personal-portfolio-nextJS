@@ -89,3 +89,33 @@ export const snapshot: { key: string; value: string }[] = [
   { key: "research", value: "Secure SDLC · dependency risk" },
   { key: "based_in", value: "Jakarta, Indonesia" },
 ];
+
+// Published work that features me, newest first
+export const featured: {
+  publisher: string;
+  year: string;
+  title: string;
+  program: string;
+  cohort: string;
+  role: string[];
+  report: { label: string; href: string };
+  links: { label: string; href: string }[];
+}[] = [
+  {
+    publisher: "Tidalic Research",
+    year: "2026",
+    title: "Designing for student time: Scaffolding creativity and critical thinking in the age of AI",
+    program: "TeaMWork 2026 virtual internship by Monash University and the University of Warwick, launched at Bett Asia",
+    cohort: "7 contributors from Australia, Indonesia, Malaysia and the UK",
+    role: [
+      "Researched how students plan, save and come back to their study work, to shape Tidalic's product features",
+      "Turned the problems we found into solution concepts for remote participation and learning alongside AI",
+      "Created prototypes of those concepts for the report",
+    ],
+    report: { label: "Read the report", href: "https://www.tidalic.com/tidalic-teamwork-2026-report.pdf" },
+    links: [
+      { label: "Tidalic research page", href: "https://www.tidalic.com/research/" },
+      { label: "Launch post on LinkedIn", href: "https://lnkd.in/p/givYYKx4" },
+    ],
+  },
+];

@@ -13,6 +13,7 @@ const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "featured", label: "Featured" },
   { id: "contact", label: "Contact" },
 ];
 
