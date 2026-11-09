@@ -29,6 +29,22 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+    /* Tokens the taste-skill moment (public/moments/pinned-chapters) reads */
+    --ink: #09090b;
+    --muted: #52525b;
+    --accent: #0e7490;
+    --line: #e4e4e7;
+    --ground-bg: #fafafa;
+    --font-text: inherit;
+    --gutter: 24px;
+    --nav-h: 64px;
+    --r-md: 0.75rem;
+    --s-2: 0.5rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --t-lead: 1.25rem;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -55,6 +71,11 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+    --ink: #fafafa;
+    --muted: #a1a1aa;
+    --accent: #22d3ee;
+    --line: #27272a;
+    --ground-bg: #09090b;
   }
 }
 
@@ -63,8 +84,7 @@
     @apply border-border;
   }
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
   body {
     @apply bg-white text-zinc-950 dark:bg-black dark:text-zinc-50;
@@ -75,31 +95,106 @@
 }
 
 @layer components {
-  /* Brand palette: emerald (security) -> cyan -> blue (banking/trust) */
+  /* Brand palette: emerald (security) -> cyan -> blue (banking/trust).
+     Used on the name and the primary button only; every ground is flat. */
   .text-gradient {
-    @apply bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-600 bg-clip-text text-transparent dark:from-emerald-400 dark:via-cyan-400 dark:to-blue-400;
+    @apply bg-gradient-to-r from-emerald-700 via-cyan-700 to-blue-700 bg-clip-text text-transparent dark:from-emerald-400 dark:via-cyan-400 dark:to-blue-400;
   }
   /* Deeper stops so white text on buttons keeps ~5:1 contrast */
   .bg-gradient-brand {
     @apply bg-gradient-to-r from-teal-700 via-cyan-700 to-blue-600;
   }
-  /* Faint engineering grid used behind the hero */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(0 0 0 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(0 0 0 / 0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
+  /* The one content column: header, sections and footer share these edges.
+     Width, not padding, sets the gutter, so the box edge is the content edge. */
+  .wrap {
+    @apply mx-auto;
+    width: min(calc(100% - 2rem), 76rem);
   }
-  .dark .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  @media (min-width: 640px) {
+    .wrap { width: min(calc(100% - 3rem), 76rem); }
+  }
+  @media (min-width: 768px) {
+    .wrap { width: min(calc(100% - 8rem), 76rem); }
+  }
+  /* Splits sit on one 12-column grid with 24px gutters */
+  .grid-12 {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-12;
+  }
+  .grid-12 > * {
+    min-width: 0;
+  }
+  /* Section heights: one or two whole screens on a desktop (the fixed 64px header lies over
+     the top padding), growing with content on a phone */
+  .screen {
+    @apply flex min-h-svh flex-col pb-16 pt-20 md:pb-20 md:pt-24;
+  }
+  .screen-2 {
+    @apply flex min-h-[200svh] flex-col pb-16 pt-20 md:pb-20 md:pt-24;
+  }
+  /* A section one screen tall on a desktop that needs two on a phone */
+  .screen-2-phone {
+    @apply max-md:min-h-[200svh];
+  }
+  /* Hero fills the first screen, under the fixed header */
+  .hero {
+    @apply flex min-h-svh flex-col justify-center pt-16;
+  }
+  /* Brand marks that are black (Kafka, Next.js, three.js) turn light on a dark ground */
+  .dark .ic-ink {
+    filter: invert(1) hue-rotate(180deg);
   }
 }
 
+/* The walkthrough at rest (phones, tablets, reduced motion) needs two screens for its three steps.
+   Unlayered and more specific than the moment's own rest rule, which sets one screen. */
+main > section.walkthrough[data-moment="pinned-chapters"][data-moment]:not(.is-live) {
+  min-height: 200svh;
+}
+
+/* On a tablet the walkthrough's steps stack: the text, then its screen full width (16:9),
+   which fills the section's two screens instead of thumbnail rows */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section.walkthrough[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main > section.walkthrough[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step .mo-pc__visual {
+    grid-column: 1; grid-row: auto; margin-top: var(--s-4);
+  }
+  main > section.walkthrough[data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img {
+    aspect-ratio: 16 / 9; max-height: none;
+  }
+}
+
+/* The hero enters once on load; nothing else animates in */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.m-enter [data-enter] .enter {
+  animation: enter 0.6s ease-out both;
+}
+.m-enter [data-enter] .enter-late {
+  animation: enter 0.7s 0.15s ease-out both;
+}
+.cursor-blink {
+  animation: blink 1s steps(1) 4;
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.cyan.700");
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: theme("colors.cyan.400");
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

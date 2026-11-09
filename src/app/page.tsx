@@ -1,9 +1,9 @@
 import Hero from "@/components/sections/hero";
 import About from "@/components/sections/about";
 import Experience from "@/components/sections/experience";
-import Expertise from "@/components/sections/expertise";
 import Projects from "@/components/sections/projects";
-import Contact from "@/components/sections/contact";
+import UldpulseWalkthrough from "@/components/sections/uldpulse-walkthrough";
+import MomentsLoader from "@/components/moments-loader";
 
 export default function Home() {
   return (
@@ -11,9 +11,9 @@ export default function Home() {
       <Hero />
       <About />
       <Experience />
-      <Expertise />
+      <UldpulseWalkthrough />
       <Projects />
-      <Contact />
+      <MomentsLoader />
     </>
   );
 }

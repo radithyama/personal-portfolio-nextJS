@@ -23,7 +23,6 @@ export type Project = {
   tagline: string;
   summary: string;
   image: StaticImageData;
-  accent: string;
   category: string;
   type: string;
   year: string;
@@ -42,7 +41,7 @@ export type Project = {
   /** Step-by-step data flow, rendered as a diagram */
   flow?: { title: string; intro?: string; steps: { icon: LucideIcon; title: string; tech: string; body: string }[] };
   safeguards?: { title: string; body: string }[];
-  gallery?: { image: StaticImageData; caption: string }[];
+  gallery?: { image: StaticImageData; title: string; body: string }[];
 };
 
 export const projects: Project[] = [
@@ -55,7 +54,6 @@ export const projects: Project[] = [
     summary:
       "Tracks every air-cargo container live, from warehouse scan to aircraft hold, and loses zero data through a Kafka outage.",
     image: uldpulseNetwork,
-    accent: "text-cyan-700 dark:text-cyan-400",
     category: "Real-time Systems · Security",
     type: "Distributed System / Web App",
     year: "2026",
@@ -104,9 +102,8 @@ export const projects: Project[] = [
       "Sandbox that fires real detections through the pipeline",
     ],
     gallery: [
-      { image: uldpulseNetwork, caption: "Flight network: aircraft and the containers on board flying between hubs, with live ETAs." },
-      { image: uldpulseOps, caption: "Operations floor: every container's position in the warehouse, updated live over WebSockets." },
-      { image: uldpulseSoc, caption: "SOC console: security alerts by rule family, with triage actions and an audit trail." },
+      { image: uldpulseOps, title: "Operations floor", body: "Every container's position in the warehouse, updated live over WebSockets." },
+      { image: uldpulseSoc, title: "SOC console", body: "Security alerts by rule family, with triage actions and an audit trail." },
     ],
     extras: [
       {
@@ -124,7 +121,6 @@ export const projects: Project[] = [
     summary:
       "A serverless forensics pipeline on Google Cloud that analyses a RAM dump and automatically flags suspicious processes.",
     image: forensicsResults,
-    accent: "text-emerald-600 dark:text-emerald-400",
     category: "Digital Forensics · Cloud Security",
     type: "Serverless API / Web App",
     year: "2026",
@@ -172,8 +168,7 @@ export const projects: Project[] = [
       "SHA-256 of the verified evidence in every report",
     ],
     gallery: [
-      { image: forensicsResults, caption: "Triage results: the process tree next to automated findings, with a second lsass.exe flagged as high severity." },
-      { image: forensicsSimulation, caption: "Simulation Mode replays a recorded analysis of a 4 GB Windows 10 image, so anyone can try it without uploading evidence." },
+      { image: forensicsSimulation, title: "Simulation Mode", body: "Replays a recorded analysis of a 4 GB Windows 10 image, so anyone can try it without uploading evidence." },
     ],
     extras: [
       {
@@ -189,7 +184,6 @@ export const projects: Project[] = [
     summary:
       "An AI travel planner that turns your dates, budget and interests into a day-by-day itinerary with times, costs and map links.",
     image: planit,
-    accent: "text-blue-600 dark:text-blue-400",
     category: "AI · Travel",
     type: "Web Application",
     year: "2026",
@@ -237,10 +231,9 @@ export const projects: Project[] = [
       "Print or save any itinerary as PDF",
     ],
     gallery: [
-      { image: planit, caption: "Home: start planning or pick a suggested destination, over an interactive three.js globe." },
-      { image: planitForm, caption: "Plan a trip: destination (or 'Surprise me') and travel dates up to 14 days." },
-      { image: planitPreferences, caption: "Preferences: travelers, pace, budget in your currency, and interests." },
-      { image: planitTrips, caption: "My Trips: every saved itinerary at a glance, newest first." },
+      { image: planitForm, title: "Plan a trip", body: "Pick a destination (or 'Surprise me') and travel dates up to 14 days." },
+      { image: planitPreferences, title: "Preferences", body: "Travelers, pace, budget in your currency, and interests." },
+      { image: planitTrips, title: "My Trips", body: "Every saved itinerary at a glance, newest first." },
     ],
     extras: [
       {
@@ -255,13 +248,12 @@ export const projects: Project[] = [
     tagline: "Autodebit donation app: making charitable giving effortless.",
     summary: "An autodebit donation platform that makes recurring charitable giving automatic and transparent.",
     image: musawarah,
-    accent: "text-teal-600 dark:text-teal-400",
     category: "Social Impact",
     type: "Web Application",
     year: "2023",
     status: "Live",
     tech: ["Next.js", "Node.js", "iFortePay API", "TailwindCSS"],
-    live: { label: "Live Demo", href: "https://musawarah.vercel.app/" },
+    live: { label: "Try the live demo", href: "https://musawarah.vercel.app/" },
     about: [
       "Musawarah is an innovative autodebit donation platform that revolutionizes charitable giving by making it automatic, transparent, and accessible. The application connects donors with verified charitable organizations and enables seamless recurring donations through automated payment systems.",
       "Built with social impact in mind, Musawarah addresses the challenge of consistent charitable giving by removing the friction of manual donations. Users can set up automatic monthly contributions to their chosen causes, track their impact, and discover new charitable organizations that align with their values.",
@@ -292,13 +284,12 @@ export const projects: Project[] = [
     tagline: "Shiny app data visualization dashboard using R.",
     summary: "An interactive R Shiny dashboard exploring electric vehicle adoption across the United States.",
     image: shinyapp,
-    accent: "text-sky-600 dark:text-sky-400",
     category: "Data Science",
     type: "Data Dashboard",
     year: "2024",
     status: "Live",
     tech: ["R", "Shiny", "ggplot2", "Plotly", "Leaflet", "DT", "dplyr"],
-    live: { label: "Live Dashboard", href: "https://radithyama.shinyapps.io/home/" },
+    live: { label: "Open the dashboard", href: "https://radithyama.shinyapps.io/home/" },
     about: [
       "The USA Electric Vehicle Dashboard is an interactive data visualization application built using R Shiny, designed to provide comprehensive insights into the electric vehicle landscape across the United States. This dashboard transforms complex EV adoption data into intuitive, interactive visualizations.",
       "The application leverages real-world datasets to showcase trends in electric vehicle registrations, geographic distribution, manufacturer market share, and temporal patterns in EV adoption. Users can explore data through multiple interactive filters and visualization types, making it an invaluable tool for researchers, policymakers, and industry professionals.",
@@ -340,7 +331,6 @@ export const projects: Project[] = [
     tagline: "A classic Snake Game built to practice coding logic, algorithms and interactive web development.",
     summary: "The classic arcade game rebuilt to sharpen game-loop logic, state management and algorithms.",
     image: snakeGame,
-    accent: "text-emerald-600 dark:text-emerald-400",
     category: "Learning / Fun",
     type: "Game / Web Application",
     year: "2024",

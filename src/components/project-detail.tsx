@@ -1,18 +1,26 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, Lightbulb, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Info, Layers, Lightbulb, Mail, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import Reveal from "@/components/reveal";
+import BrowserFrame from "@/components/browser-frame";
 import FlowDiagram from "@/components/flow-diagram";
+import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/data/projects";
+import { toolIcon } from "@/data/tool-icons";
 
-function SideCard({ title, children }: { title: string; children: React.ReactNode }) {
+function SideCard({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
-      <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-zinc-500">{title}</h3>
+      <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+        <Icon className="h-4 w-4 text-cyan-700 dark:text-cyan-400" />
+        {title}
+      </h3>
       {children}
     </div>
   );
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400">{children}</p>;
 }
 
 export default function ProjectDetail({
@@ -30,99 +38,78 @@ export default function ProjectDetail({
   ];
 
   return (
-    <article className="relative isolate overflow-x-clip">
-      <div aria-hidden className="bg-grid absolute inset-x-0 top-0 -z-10 h-[32rem] [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]" />
-      <div aria-hidden className="absolute -top-24 left-1/2 -z-10 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-emerald-500/15 via-cyan-500/15 to-blue-500/15 blur-3xl" />
-
-      <div className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6">
+    <article>
+      <div data-enter className="wrap pb-20 pt-24">
         <Link href="/#projects"
-          className="group mb-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
+          className="group -ml-3 mb-8 inline-flex h-11 items-center gap-2 rounded-full px-3 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white">
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
           All projects
         </Link>
 
         {/* Header */}
-        <Reveal className="mx-auto mb-12 max-w-3xl space-y-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">
-            {p.category} · {p.year}
-          </p>
+        <header className="enter mb-12 max-w-3xl space-y-5">
+          <Eyebrow>{p.category} · {p.year}</Eyebrow>
           <h1 className="text-gradient pb-1 text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
           <p className="text-lg text-zinc-600 sm:text-xl dark:text-zinc-400">{p.tagline}</p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <a href={p.live.href} target="_blank" rel="noopener noreferrer"
-              className="bg-gradient-brand inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-transform hover:scale-[1.03]">
-              <ExternalLink className="h-4 w-4" />
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href={p.live.href} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "primary" })}>
+              <ExternalLink />
               {p.live.label}
             </a>
             {p.source ? (
-              <a href={p.source} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
-                <FaGithub className="h-4 w-4" />
-                View Source
+              <a href={p.source} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary" })}>
+                <FaGithub />
+                View the source
               </a>
             ) : (
-              <Link href="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900">
-                <Mail className="h-4 w-4" />
+              <Link href="#contact" className={buttonVariants({ variant: "secondary" })}>
+                <Mail />
                 Ask me about it
               </Link>
             )}
           </div>
-        </Reveal>
+        </header>
 
-        {/* Screenshot in a browser frame */}
-        <Reveal delay={0.1} className="mb-16">
-          <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-2xl shadow-cyan-500/10 dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="flex items-center gap-1.5 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
-              <span className="h-3 w-3 rounded-full bg-rose-400" />
-              <span className="h-3 w-3 rounded-full bg-amber-400" />
-              <span className="h-3 w-3 rounded-full bg-emerald-400" />
-              <span className="ml-3 truncate text-xs text-zinc-500">{p.live.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-            </div>
-            <Image src={p.image} alt={`${p.title} screenshot`} priority placeholder="blur"
-              sizes="(min-width: 1024px) 976px, 100vw" className="h-auto w-full" />
-          </div>
-        </Reveal>
+        <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority
+          url={p.live.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+          sizes="(min-width: 1024px) 976px, 100vw" className="enter-late mb-16" />
 
         {p.metrics && (
-          <Reveal className="mb-16">
-            <dl className="grid grid-cols-2 divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 lg:grid-cols-4 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800">
-              {p.metrics.map((m) => (
-                <div key={m.label} className="border-zinc-200 p-5 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0 [&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-0 dark:border-zinc-800">
-                  <dt className="sr-only">{m.label}</dt>
-                  <dd className="text-gradient text-3xl font-bold tracking-tight">{m.value}</dd>
-                  <dd className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{m.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          <dl className="mb-16 grid grid-cols-2 divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 lg:grid-cols-4 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800">
+            {p.metrics.map((m) => (
+              <div key={m.label} className="border-zinc-200 p-5 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0 [&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-0 dark:border-zinc-800">
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-gradient text-2xl font-bold tracking-tight sm:text-3xl">{m.value}</dd>
+                <dd className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{m.label}</dd>
+              </div>
+            ))}
+          </dl>
         )}
 
         {/* Body */}
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="space-y-12 lg:col-span-2">
-            {p.problem && (
-              <Reveal className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-6">
-                <h2 className="mb-2 flex items-center gap-2 text-lg font-semibold">
-                  <Lightbulb className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-                  The problem, in plain terms
-                </h2>
-                <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">{p.problem}</p>
-              </Reveal>
-            )}
-
-            <Reveal className="space-y-4">
-              <h2 className="text-2xl font-semibold tracking-tight">About the Project</h2>
+            <div className="space-y-4">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">About the project</h2>
+              {p.problem && (
+                <div className="rounded-2xl border border-cyan-700/30 bg-cyan-50 p-6 dark:bg-cyan-950/30">
+                  <h3 className="mb-2 flex items-center gap-2 text-lg font-semibold">
+                    <Lightbulb className="h-5 w-5 text-cyan-700 dark:text-cyan-400" />
+                    The problem, in plain terms
+                  </h3>
+                  <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">{p.problem}</p>
+                </div>
+              )}
               {p.about.map((para) => (
                 <p key={para.slice(0, 32)} className="leading-relaxed text-zinc-600 dark:text-zinc-400">{para}</p>
               ))}
-            </Reveal>
+            </div>
 
-            <Reveal className="space-y-4">
-              <h2 className="text-2xl font-semibold tracking-tight">Key Features</h2>
+            <div className="space-y-4">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Key features</h2>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 rounded-xl border border-zinc-200 p-4 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                  <li key={f} className="flex items-start gap-3 rounded-xl border border-zinc-200 p-4 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
                     <span className="bg-gradient-brand mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full">
                       <Check className="h-3 w-3 text-white" strokeWidth={3} />
                     </span>
@@ -130,11 +117,11 @@ export default function ProjectDetail({
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
 
             {p.highlight && (
-              <Reveal className="rounded-2xl border border-zinc-200 bg-gradient-to-br from-emerald-500/10 via-cyan-500/10 to-blue-500/10 p-6 sm:p-8 dark:border-zinc-800">
-                <h2 className="mb-3 text-xl font-semibold">{p.highlight.title}</h2>
+              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-950">
+                <h3 className="mb-3 text-lg font-semibold">{p.highlight.title}</h3>
                 {p.highlight.body && <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">{p.highlight.body}</p>}
                 {p.highlight.points && (
                   <ul className="mt-3 space-y-2 text-zinc-600 dark:text-zinc-400">
@@ -146,43 +133,51 @@ export default function ProjectDetail({
                     ))}
                   </ul>
                 )}
-              </Reveal>
+              </div>
             )}
           </div>
 
-          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-            <Reveal className="space-y-5">
-              <SideCard title="Tech Stack">
-                <ul className="flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <li key={t} className="rounded-full border border-zinc-200 px-3 py-1 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">{t}</li>
-                  ))}
-                </ul>
+          <aside className="space-y-5">
+            <SideCard title="Tech stack" icon={Layers}>
+              <ul className="flex flex-wrap gap-2">
+                {p.tech.map((t) => {
+                  const icon = toolIcon(t);
+                  return (
+                    <li key={t} className="inline-flex h-8 items-center gap-2 rounded-full border border-zinc-200 px-3 text-sm text-zinc-700 dark:border-zinc-800 dark:text-zinc-300">
+                      {icon && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={icon.src} alt="" width={16} height={16} loading="lazy"
+                          className={`h-4 w-4 object-contain ${icon.ink ? "ic-ink" : ""}`} />
+                      )}
+                      {t}
+                    </li>
+                  );
+                })}
+              </ul>
+            </SideCard>
+            <SideCard title="Project info" icon={Info}>
+              <dl className="space-y-2.5 text-sm">
+                {info.map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-4">
+                    <dt className="text-zinc-600 dark:text-zinc-400">{k}</dt>
+                    <dd className="flex items-center gap-1.5 text-right font-medium">
+                      {k === "Status" && <span className="h-2 w-2 rounded-full bg-emerald-500" />}
+                      {v}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </SideCard>
+            {p.extras?.map((x) => (
+              <SideCard key={x.title} title={x.title} icon={Sparkles}>
+                {x.body && <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{x.body}</p>}
+                {x.points && (
+                  <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                    {x.points.map((pt) => <li key={pt}>{pt}</li>)}
+                  </ul>
+                )}
               </SideCard>
-              <SideCard title="Project Info">
-                <dl className="space-y-2.5 text-sm">
-                  {info.map(([k, v]) => (
-                    <div key={k} className="flex justify-between gap-4">
-                      <dt className="text-zinc-500">{k}</dt>
-                      <dd className="flex items-center gap-1.5 text-right font-medium">
-                        {k === "Status" && <span className="h-2 w-2 rounded-full bg-emerald-500" />}
-                        {v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </SideCard>
-              {p.extras?.map((x) => (
-                <SideCard key={x.title} title={x.title}>
-                  {x.body && <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{x.body}</p>}
-                  {x.points && (
-                    <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-                      {x.points.map((pt) => <li key={pt}>{pt}</li>)}
-                    </ul>
-                  )}
-                </SideCard>
-              ))}
-            </Reveal>
+            ))}
           </aside>
         </div>
 
@@ -194,20 +189,18 @@ export default function ProjectDetail({
 
         {p.safeguards && (
           <section aria-labelledby="safeguards" className="mt-20 space-y-8">
-            <Reveal className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">Reliability & security</p>
+            <div className="space-y-2">
+              <Eyebrow>Reliability & security</Eyebrow>
               <h2 id="safeguards" className="text-2xl font-semibold tracking-tight sm:text-3xl">Built to fail safely</h2>
-            </Reveal>
+            </div>
             <ul className="grid gap-4 sm:grid-cols-2">
-              {p.safeguards.map((g, i) => (
-                <li key={g.title}>
-                  <Reveal delay={(i % 2) * 0.05} className="h-full rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
-                    <h3 className="mb-2 flex items-center gap-2 font-semibold">
-                      <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-500" />
-                      {g.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{g.body}</p>
-                  </Reveal>
+              {p.safeguards.map((g) => (
+                <li key={g.title} className="h-full rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
+                  <h3 className="mb-2 flex items-center gap-2 font-semibold">
+                    <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />
+                    {g.title}
+                  </h3>
+                  <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">{g.body}</p>
                 </li>
               ))}
             </ul>
@@ -216,39 +209,36 @@ export default function ProjectDetail({
 
         {p.gallery && (
           <section aria-labelledby="gallery" className="mt-20 space-y-8">
-            <Reveal className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-400">Screenshots</p>
+            <div className="space-y-2">
+              <Eyebrow>Screenshots</Eyebrow>
               <h2 id="gallery" className="text-2xl font-semibold tracking-tight sm:text-3xl">Inside the app</h2>
-            </Reveal>
-            <div className="space-y-10">
+            </div>
+            <div className="space-y-12">
               {p.gallery.map((g) => (
-                <Reveal key={g.caption}>
-                  <figure className="space-y-3">
-                    <div className="overflow-hidden rounded-2xl border border-zinc-200 shadow-xl shadow-cyan-500/5 dark:border-zinc-800">
-                      <Image src={g.image} alt={g.caption} placeholder="blur" sizes="(min-width: 1024px) 976px, 100vw" className="h-auto w-full" />
-                    </div>
-                    <figcaption className="text-center text-sm text-zinc-600 dark:text-zinc-400">{g.caption}</figcaption>
-                  </figure>
-                </Reveal>
+                <div key={g.title} className="grid items-start gap-6 lg:grid-cols-[1fr_2fr] lg:gap-10">
+                  <div className="space-y-2 lg:pt-10">
+                    <h3 className="text-lg font-semibold">{g.title}</h3>
+                    <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">{g.body}</p>
+                  </div>
+                  <BrowserFrame src={g.image} alt={`${p.title}: ${g.title}`} sizes="(min-width: 1024px) 640px, 100vw" />
+                </div>
               ))}
             </div>
           </section>
         )}
 
         {/* Next project */}
-        <Reveal className="mt-20">
-          <Link href={`/projects/${next.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-2xl border border-zinc-200 p-6 transition-all hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/10 sm:p-8 dark:border-zinc-800 dark:hover:border-cyan-500">
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Next project</p>
-              <p className="text-2xl font-semibold tracking-tight">{next.title}</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">{next.summary}</p>
-            </div>
-            <span className="bg-gradient-brand grid h-12 w-12 shrink-0 place-items-center rounded-full text-white transition-transform group-hover:translate-x-1">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </Link>
-        </Reveal>
+        <Link href={`/projects/${next.slug}`}
+          className="group mt-20 flex items-center justify-between gap-6 rounded-2xl border border-zinc-200 p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-zinc-950 sm:p-8 dark:border-zinc-800 dark:hover:border-white">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400">Next project</p>
+            <p className="text-2xl font-semibold tracking-tight">{next.title}</p>
+            <p className="text-zinc-600 dark:text-zinc-400">{next.summary}</p>
+          </div>
+          <span className="bg-gradient-brand grid h-12 w-12 shrink-0 place-items-center rounded-full text-white transition-transform group-hover:translate-x-1">
+            <ArrowRight className="h-5 w-5" />
+          </span>
+        </Link>
       </div>
     </article>
   );

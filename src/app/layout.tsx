@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Providers from "@/components/providers";
 import SiteHeader from "@/components/site-header";
@@ -8,12 +8,13 @@ import "./globals.css";
 const inter = Inter({subsets: ["latin"]});
 
 const description =
-  "Backend Engineer at Bank Negara Indonesia and Master of Cybersecurity candidate at Monash University, building secure, scalable fintech systems.";
+  "Backend engineer at Bank Negara Indonesia building Wondr's payment systems, and Master of Cybersecurity candidate at Monash University.";
+const title = "Radithya Mirza: backend engineer for digital banking";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://radithyama.site"),
   title: {
-    default: "Radithya Mirza · Backend Engineer & Cybersecurity",
+    default: title,
     template: "%s · Radithya Mirza",
   },
   description,
@@ -21,10 +22,18 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Radithya Mirza",
-    title: "Radithya Mirza · Backend Engineer & Cybersecurity",
+    title,
     description,
   },
-  twitter: { card: "summary", title: "Radithya Mirza", description },
+  twitter: { card: "summary_large_image", title, description },
+  other: { "page-type": "service", "site-kind": "other" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({
@@ -33,12 +42,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-type="service" suppressHydrationWarning>
+      <head>
+        {/* The hero's entrance runs only when scripts do, so the page never waits on it */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500)" }} />
+      </head>
       <body className={`${inter.className} antialiased`}>
         <Providers>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow dark:focus:bg-black">
-            Skip to content
-          </a>
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />

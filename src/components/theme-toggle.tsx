@@ -8,8 +8,8 @@ export default function ThemeToggle(){
     const { resolvedTheme, setTheme } = useTheme();
 
     return (
-        <Button variant="ghost" size="icon"
-        className="relative rounded-full"
+        <Button variant="icon"
+        className="relative"
         aria-label="Toggle dark mode"
         onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
