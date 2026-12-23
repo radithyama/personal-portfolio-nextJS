@@ -43,4 +43,6 @@ Open http://localhost:3000.
 
 The site is served at https://radithyama.site (TLS via Let's Encrypt, auto-renewed by certbot). Pushing to `main` triggers GitHub Actions: it lints and builds, then SSHes into the GCE VM and runs `deploy/deploy.sh`. That script checks out the latest `main` in `/opt/portfolio`, runs `npm ci && npm run build`, and restarts the `portfolio` systemd service. nginx terminates TLS on port 443 and proxies to the app.
 
+Security headers come from the app, so they deploy with it and apply to this site only: the Content-Security-Policy, with a nonce per request, is in `src/middleware.ts`, and the rest are in `next.config.ts`. Because of the nonce, pages are rendered on each request. A new third-party script, image or font host must be added to the policy. The deploy job doesn't update nginx: changes to `deploy/nginx.conf` have to be applied on the VM by hand.
+
 Required repository secrets: `VM_HOST`, `VM_USER`, `VM_SSH_KEY` (private key for the deploy user), `VM_KNOWN_HOSTS`.

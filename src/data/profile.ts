@@ -1,6 +1,8 @@
 import type { IconType } from "react-icons";
 import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
 
+export const siteUrl = "https://radithyama.site";
+
 export const profile = {
   name: "Radithya Mirza",
   location: "Jakarta, Indonesia",
