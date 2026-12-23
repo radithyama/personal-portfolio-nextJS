@@ -334,7 +334,7 @@ export const projects: Project[] = [
       },
       {
         title: "Academic Impact",
-        body: "This dashboard was developed as part of advanced data visualization coursework and has been used by researchers studying EV adoption patterns.",
+        body: "This dashboard was developed as part of advanced data visualization coursework and has been used by Monash University master's students in cybersecurity and data science.",
       },
     ],
   },
