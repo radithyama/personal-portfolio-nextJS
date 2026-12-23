@@ -2,9 +2,9 @@
 
 import { ThemeProvider } from "next-themes";
 
-export default function Providers({ children }: { children: React.ReactNode }) {
+export default function Providers({ children, nonce }: { children: React.ReactNode; nonce?: string }) {
   return (
-    <ThemeProvider attribute="class" enableSystem defaultTheme="system" disableTransitionOnChange>
+    <ThemeProvider attribute="class" enableSystem defaultTheme="system" disableTransitionOnChange nonce={nonce}>
       {children}
     </ThemeProvider>
   );
