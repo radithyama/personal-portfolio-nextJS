@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, ExternalLink, Info, Layers, Lightbulb, Mail, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import BrowserFrame from "@/components/browser-frame";
+import ComparisonTable from "@/components/comparison-table";
 import FlowDiagram from "@/components/flow-diagram";
 import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/data/projects";
@@ -206,6 +207,27 @@ export default function ProjectDetail({
                 </li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {p.comparison && <ComparisonTable comparison={p.comparison} />}
+
+        {p.upkeep && (
+          <section aria-labelledby="upkeep" className="mt-20 space-y-8">
+            <div className="space-y-2">
+              <Eyebrow>Keeping up</Eyebrow>
+              <h2 id="upkeep" className="text-2xl font-semibold tracking-tight sm:text-3xl">{p.upkeep.title}</h2>
+              <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">{p.upkeep.intro}</p>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {p.upkeep.items.map((u) => (
+                <li key={u.title} className="h-full rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-black">
+                  <h3 className="mb-2 font-semibold">{u.title}</h3>
+                  <p className="leading-relaxed text-zinc-600 dark:text-zinc-400">{u.body}</p>
+                </li>
+              ))}
+            </ul>
+            {p.upkeep.note && <p className="max-w-3xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{p.upkeep.note}</p>}
           </section>
         )}
 
