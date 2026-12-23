@@ -10,12 +10,15 @@ import { cn } from "@/lib/utils";
 import logo from "@/assets/images/logo.png";
 
 const nav = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
   { id: "featured", label: "Featured" },
   { id: "contact", label: "Contact" },
 ];
+
+// Later project sections on the home page also count as "Projects"
+const partOf: Record<string, string> = { uldpulse: "projects", "more-projects": "projects" };
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -28,12 +31,12 @@ export default function SiteHeader() {
     if (!isHome) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id));
+        entries.forEach((entry) => entry.isIntersecting && setActive(partOf[entry.target.id] ?? entry.target.id));
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
     // "top" is the hero: in view, no nav item is current
-    ["top", ...nav.map(({ id }) => id)].forEach((id) => {
+    ["top", ...nav.map(({ id }) => id), ...Object.keys(partOf)].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });

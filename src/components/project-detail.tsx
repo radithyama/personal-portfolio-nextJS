@@ -164,7 +164,7 @@ export default function ProjectDetail({
                   <div key={k} className="flex justify-between gap-4">
                     <dt className="text-zinc-600 dark:text-zinc-400">{k}</dt>
                     <dd className="flex items-center gap-1.5 text-right font-medium">
-                      {k === "Status" && <span className="h-2 w-2 rounded-full bg-emerald-500" />}
+                      {k === "Status" && <span className={`h-2 w-2 rounded-full ${v === "Demo paused" ? "bg-zinc-400" : "bg-emerald-500"}`} />}
                       {v}
                     </dd>
                   </div>

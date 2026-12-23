@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, FileText, Mail, MapPin } from "lucide-react";
 import WhoamiCard from "@/components/whoami-card";
 import { buttonVariants } from "@/components/ui/button";
-import { profile, socials, stats } from "@/data/profile";
+import { cvRequestHref, profile, socials, stats } from "@/data/profile";
 
 export default function Hero() {
   return (
@@ -38,6 +38,10 @@ export default function Hero() {
               See my projects
               <ArrowRight />
             </Link>
+            <a href={cvRequestHref} className={buttonVariants({ variant: "secondary" })}>
+              <FileText />
+              Ask for my CV
+            </a>
             <div className="flex items-center">
               {socials.map(({ label, href, icon: Icon }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
