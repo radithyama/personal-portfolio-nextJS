@@ -195,6 +195,47 @@ main > section.walkthrough[data-moment="pinned-chapters"] .mo-pc__visual > img {
   animation: blink 1s steps(1) 4;
 }
 
+/* The hero's terminal: lines appear at --at, commands type out over --for. Done within 5 seconds. */
+@keyframes term-line {
+  from { opacity: 0; }
+}
+@keyframes term-type {
+  from { width: 0; }
+  to { width: calc(var(--chars) * 1ch); }
+}
+@keyframes term-caret {
+  from, to { border-right-color: currentColor; }
+}
+.term-line {
+  animation: term-line 0.15s var(--at) ease-out backwards;
+}
+.term-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-right: 2px solid transparent;
+  animation: term-type var(--for) var(--at) steps(var(--chars)) backwards, term-caret var(--for) var(--at);
+}
+
+/* A security project card is scanned once, top to bottom, when pointed at or focused */
+@keyframes scan {
+  from { transform: translateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  to { transform: translateY(100%); opacity: 0; }
+}
+.scan-line {
+  @apply pointer-events-none absolute inset-0 opacity-0;
+}
+.scan-line::before {
+  content: "";
+  @apply bg-gradient-brand absolute inset-x-0 top-0 h-0.5 dark:from-emerald-400 dark:via-cyan-400 dark:to-blue-400;
+}
+.group:hover .scan-line,
+.group:focus-visible .scan-line {
+  animation: scan 0.7s ease-in-out;
+}
+
 :focus-visible {
   outline: 2px solid theme("colors.cyan.700");
   outline-offset: 2px;

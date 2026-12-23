@@ -52,7 +52,7 @@ export default function ImageZoom() {
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
         if (hovered.current === img) setShown((s) => (s?.pinned ? s : read(img, false)));
-      }, 300);
+      }, img.closest("[data-scan]") ? 800 : 300); // let the card's scan line finish first
     };
     const onOut = (e: PointerEvent) => {
       const img = zoomable(e.target);

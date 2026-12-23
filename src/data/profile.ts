@@ -92,8 +92,15 @@ export const snapshot: { key: string; value: string }[] = [
   { key: "ships_on", value: "Docker · K8s · GCP · AWS" },
   { key: "degree", value: "M. Cybersecurity, Monash (2026)" },
   { key: "research", value: "Secure SDLC · dependency risk" },
-  { key: "based_in", value: "Jakarta, Indonesia" },
 ];
+
+// Shortened from Satpam's real output for a harmless copy of the fake Jackson library
+export const satpamScan = {
+  command: "satpam run -- mvn compile",
+  blocked: "org.fasterxml.jackson.core:jackson-databind:2.20.1",
+  reasons: ["Name imitates a well-known package", "Downloads and runs a program by itself"],
+  summary: "1 blocked, 0 with warnings.",
+};
 
 // Published work that features me, newest first
 export const featured: {
