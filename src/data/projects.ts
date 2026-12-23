@@ -468,7 +468,7 @@ export const projects: Project[] = [
     metrics: [
       { value: "3", label: "Build tools guarded: Maven, Gradle and npm" },
       { value: "5 of 668", label: "Popular packages wrongly blocked for their code" },
-      { value: "24", label: "Detection rules, each linked to MITRE ATT&CK" },
+      { value: "26", label: "Detection rules, each linked to MITRE ATT&CK" },
       { value: "0", label: "Packages executed while being checked" },
     ],
     flow: {
@@ -521,10 +521,10 @@ export const projects: Project[] = [
       intro:
         "Satpam doesn't learn by itself. It uses MITRE ATT&CK to see what it covers and a daily check to see what's new, and a person approves every rule.",
       items: [
-        { title: "Mapped to MITRE ATT&CK", body: "All 24 rules link to ATT&CK, the public catalogue of attacker techniques. Of the 22 package tricks tracked so far, 10 have a rule. The other 12 are listed as gaps, such as sending data through DNS lookups or posing as a company's internal package." },
+        { title: "Mapped to MITRE ATT&CK", body: "All 26 rules link to ATT&CK, the public catalogue of attacker techniques. Of the 22 package tricks tracked so far, 12 have a rule. The other 10 are listed as gaps, such as sending data through DNS lookups or posing as a company's internal package." },
         { title: "A daily check of new malware", body: "A GitHub workflow is scheduled to read the malicious packages newly reported to OSV each day and test the ones that can still be downloaded. They are read in memory and never run." },
         { title: "A person approves every rule", body: "When something gets past the rules, the daily check writes it up as a GitHub issue. It never changes a rule by itself, so an attacker can't quietly teach Satpam to trust something bad." },
-        { title: "Real attacks become test cases", body: "8 of the 28 harmless attack samples recreate published incidents, including the fake Jackson library, the Shai-Hulud npm worm and GlassWorm's invisible code. Every sample is tested again on each build, so a change can't quietly break a check." },
+        { title: "Real attacks become test cases", body: "10 of the 30 harmless attack samples recreate published incidents, including the fake Jackson library, the Shai-Hulud npm worm and GlassWorm's invisible code. Every sample is tested again on each build, so a change can't quietly break a check." },
       ],
       note:
         "In a real build, the OSV list of known malware and a 48-hour minimum release age also apply, so a brand-new package is held back even when no rule recognises its trick.",
@@ -533,8 +533,9 @@ export const projects: Project[] = [
       title: "What it can't do yet",
       points: [
         "It can't see harmful code that runs only when your app calls an ordinary method, or names that are assembled while the program runs.",
-        "It flagged 24 of 28 attack samples, but they were made for this project and the rules were adjusted on them. That isn't a real-world catch rate.",
-        "Its own rules are still weak against real npm malware. Of 141 recently reported packages that could still be downloaded in December 2026, nearly all npm, they blocked 13, warned about 3 and missed 125. The known-malware list and the age limit were switched off for that test.",
+        "It flagged 26 of 30 attack samples, but they were made for this project and the rules were adjusted on them. That isn't a real-world catch rate.",
+        "Its own rules still miss a lot of real npm malware. The fairest test used 23 real packages, nearly all npm, that nobody had looked at while writing the rules: 8 were blocked, 7 got a warning and 8 were missed. The known-malware list and the age limit were switched off for that test.",
+        "On 141 newer packages it blocked 43, up from 13 after two rules were added. Those rules were written after seeing that same set, and many of the extra catches look related, so the increase isn't proof of better detection.",
         "A few honest packages, such as cypress and nx, are blocked because they really do download and start programs. They need a reviewed exception.",
         "Private registries that need a password aren't supported yet.",
       ],
