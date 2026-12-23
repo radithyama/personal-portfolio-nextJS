@@ -449,7 +449,7 @@ export const projects: Project[] = [
     featured: true,
     title: "Satpam: Malicious Package Guard",
     tagline:
-      "Opens every Maven, Gradle and npm package before your build can run it, and blocks the ones that behave like malware.",
+      "Opens every Maven, Gradle and npm package before your build can run it, and blocks it if the code inside shows signs of malware.",
     summary:
       "Reads the code inside Java and npm packages before a build can run them, and shows the evidence behind every block.",
     image: satpamMaven,
@@ -467,8 +467,8 @@ export const projects: Project[] = [
     ],
     metrics: [
       { value: "3", label: "Build tools guarded: Maven, Gradle and npm" },
-      { value: "5 of 668", label: "Popular packages wrongly blocked" },
-      { value: "3 vs 6", label: "False alarms on 296 popular npm packages, next to Datadog GuardDog" },
+      { value: "5 of 668", label: "Popular packages wrongly blocked for their code" },
+      { value: "24", label: "Detection rules, each linked to MITRE ATT&CK" },
       { value: "0", label: "Packages executed while being checked" },
     ],
     flow: {
@@ -512,28 +512,29 @@ export const projects: Project[] = [
       ],
       notes: [
         "Based on each project's own pages, read in December 2026, some through stored copies up to three months old. This isn't a list of every tool, and these products change quickly.",
-        "Only GuardDog 3.2 was run on the same files: 296 popular npm packages that were never used to adjust Satpam's rules. Satpam wrongly blocked 3 and GuardDog raised an alarm for 6. GuardDog doesn't cover Java, where Satpam wrongly blocked 2 of 372.",
+        "Only GuardDog 3.2 was run on the same files: 296 popular npm packages that were never used to adjust Satpam's rules. Satpam wrongly blocked 3 and GuardDog raised an alarm for 6. GuardDog doesn't cover Java, where Satpam wrongly blocked 2 of 372. Fewer false alarms doesn't mean Satpam catches more: on real npm malware its own rules are still weak, as shown under 'What it can't do yet'.",
         "The commercial tools have research teams and live threat feeds that Satpam doesn't. It works best as an extra layer for Java teams.",
       ],
     },
     upkeep: {
       title: "How it keeps up with new evasion tricks",
       intro:
-        "Satpam doesn't learn by itself. Its rules are written by hand, so every block can be explained, and they improve when a new trick is studied and added.",
+        "Satpam doesn't learn by itself. It uses MITRE ATT&CK to see what it covers and a daily check to see what's new, and a person approves every rule.",
       items: [
-        { title: "It looks for behaviour, not names", body: "A new package can have any name and any disguise, but to do harm by itself it usually has to download something, start a program or read secrets. The rules look for those combinations, so they can catch packages nobody has reported yet." },
+        { title: "Mapped to MITRE ATT&CK", body: "All 24 rules link to ATT&CK, the public catalogue of attacker techniques. Of the 22 package tricks tracked so far, 10 have a rule. The other 12 are listed as gaps, such as sending data through DNS lookups or posing as a company's internal package." },
+        { title: "A daily check of new malware", body: "A GitHub workflow is scheduled to read the malicious packages newly reported to OSV each day and test the ones that can still be downloaded. They are read in memory and never run." },
+        { title: "A person approves every rule", body: "When something gets past the rules, the daily check writes it up as a GitHub issue. It never changes a rule by itself, so an attacker can't quietly teach Satpam to trust something bad." },
         { title: "Real attacks become test cases", body: "8 of the 28 harmless attack samples recreate published incidents, including the fake Jackson library, the Shai-Hulud npm worm and GlassWorm's invisible code. Every sample is tested again on each build, so a change can't quietly break a check." },
-        { title: "The known-malware list comes from OSV", body: "'satpam update' downloads the latest public OSV list of malicious Maven and npm packages. The GitHub Action does this before every build." },
-        { title: "Blind spots stay visible", body: "Four samples still get past Satpam, such as code that waits for an ordinary method call. They stay in the test suite, marked as missed, to show what to work on next." },
       ],
       note:
-        "The rules come from published attack reports, not from a standard. They aren't mapped to MITRE ATT&CK, whose closest entry is T1195.001, Compromise Software Dependencies and Development Tools.",
+        "In a real build, the OSV list of known malware and a 48-hour minimum release age also apply, so a brand-new package is held back even when no rule recognises its trick.",
     },
     highlight: {
       title: "What it can't do yet",
       points: [
         "It can't see harmful code that runs only when your app calls an ordinary method, or names that are assembled while the program runs.",
-        "It flagged 24 of 28 attack samples, but they were made for this project and the rules were adjusted on them. That isn't a real-world catch rate. Testing on real malicious packages, read but never run, is the next step.",
+        "It flagged 24 of 28 attack samples, but they were made for this project and the rules were adjusted on them. That isn't a real-world catch rate.",
+        "Its own rules are still weak against real npm malware. Of 141 recently reported packages that could still be downloaded in December 2026, nearly all npm, they blocked 13, warned about 3 and missed 125. The known-malware list and the age limit were switched off for that test.",
         "A few honest packages, such as cypress and nx, are blocked because they really do download and start programs. They need a reviewed exception.",
         "Private registries that need a password aren't supported yet.",
       ],
