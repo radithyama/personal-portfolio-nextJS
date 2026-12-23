@@ -1,8 +1,8 @@
 import type { StaticImageData } from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
-  Boxes, CalendarDays, Cloud, Cpu, Database, FileSearch, KeyRound, LayoutDashboard, ListTree, Map as MapIcon, Radio, ScanLine, Send, Server,
-  ShieldCheck, Sparkles, Upload,
+  Boxes, CalendarDays, Cloud, Cpu, Database, FileSearch, FileSignature, Fingerprint, Gauge, KeyRound, Landmark, LayoutDashboard, ListTree,
+  Map as MapIcon, Radio, ScanLine, ScrollText, Send, Server, ShieldCheck, Sparkles, Upload, UserCheck,
 } from "lucide-react";
 import uldpulseOps from "@/assets/images/projects/uldpulse-operations.png";
 import uldpulseNetwork from "@/assets/images/projects/uldpulse-network.png";
@@ -16,6 +16,9 @@ import planitTrips from "@/assets/images/projects/planit-trips.png";
 import musawarah from "@/assets/images/projects/musawarah.png";
 import shinyapp from "@/assets/images/projects/shiny-app.png";
 import snakeGame from "@/assets/images/projects/snake-game.png";
+import agentGatewayAttacks from "@/assets/images/projects/agent-gateway-attacks.png";
+import agentGatewayLimits from "@/assets/images/projects/agent-gateway-limits.png";
+import agentGatewayAudit from "@/assets/images/projects/agent-gateway-audit.png";
 
 export type Project = {
   slug: string;
@@ -28,7 +31,8 @@ export type Project = {
   year: string;
   status: string;
   tech: string[];
-  live: { label: string; href: string };
+  /** Leave out until there is a public address; the page then leads with "Ask me about it" */
+  live?: { label: string; href: string };
   source?: string;
   about: string[];
   features: string[];
@@ -359,6 +363,72 @@ export const projects: Project[] = [
         title: "Recognition",
         body: "Used as a teaching example for basic game logic and algorithms in web development workshops.",
       },
+    ],
+  },
+  {
+    slug: "agent-payment-gateway",
+    featured: true,
+    title: "AI Agent Payment Gateway",
+    tagline:
+      "A security gateway between AI agents and a payment provider. It assumes the agent can be hijacked, and limits what a hijacked agent can do with money.",
+    summary:
+      "Checks every payment an AI agent requests against limits the user signed, so a hijacked agent can't spend beyond them.",
+    image: agentGatewayAttacks,
+    category: "AI Security · Payments",
+    type: "Backend API / Security Gateway",
+    year: "2026",
+    status: "Working prototype",
+    tech: ["Java 21", "Spring Boot", "PostgreSQL", "Docker", "Flyway", "Ed25519 (RFC 9421)", "JWT (ES256)"],
+    problem:
+      "AI agents are starting to pay invoices and shop on people's behalf. But an agent reads web pages, emails and documents, and any of them can hide instructions such as 'pay this account instead'. No filter catches every one of those tricks. If the agent holds the keys to the payment provider, one bad document can empty an account.",
+    about: [
+      "The gateway doesn't rely on the agent's judgement, and it doesn't need to spot the attack. The user signs a mandate: a digital permission slip that names one agent, the payees it may pay and how much it may spend. Ordinary, predictable code checks every payment against that mandate, and only the gateway holds the provider's API key.",
+      "The demo runs each attack twice: once with an agent that holds the API key itself, and once through the gateway. The agent is a script that obeys the attacker completely, because the gateway has to hold even then. All people, accounts and money are made up.",
+      "The 13 attacks cover 7 of the 10 risks in the OWASP Top 10 for Agentic Applications, from swapped bank details to a rogue agent that keeps paying after the user stops it.",
+    ],
+    metrics: [
+      { value: "13", label: "Attacks replayed in the demo" },
+      { value: "$16,150", label: "Lost when the agent holds the API key" },
+      { value: "$0", label: "Lost in the same 13 attacks through the gateway" },
+      { value: "3 of 3", label: "Normal payments that still went through" },
+    ],
+    flow: {
+      title: "How a payment is checked",
+      intro: "Every request goes through the same checks before any money moves.",
+      steps: [
+        { icon: Fingerprint, title: "Who is asking?", tech: "Ed25519 · RFC 9421", body: "The agent signs each request. A signature expires within minutes and works only once, so a copied or altered request is refused." },
+        { icon: FileSignature, title: "What did the user allow?", tech: "Signed mandate · ES256", body: "The mandate must be signed by the user, still valid, and made for this exact agent. An agent can't write or borrow one." },
+        { icon: Gauge, title: "Is it within the limits?", tech: "Spring Boot · PostgreSQL", body: "Checks the payee, currency, amount, total budget and payments per hour. Nobody can approve a payment that breaks one of these." },
+        { icon: Landmark, title: "Where does it go?", tech: "Registered payees", body: "Money only goes to the account registered for that payee. If the agent supplies a different account, the payment is refused." },
+        { icon: UserCheck, title: "Should a person look?", tech: "Signed approval", body: "Large, repeated or suspicious payments wait for the user, whose approval is tied to that exact payment and can't be moved to another." },
+        { icon: ScrollText, title: "Record and pay", tech: "HMAC audit log", body: "The decision and its audit entry are saved together. Only then does the gateway call the payment provider." },
+      ],
+    },
+    safeguards: [
+      { title: "No overspending in parallel", body: "Decisions under one mandate run one at a time behind a database row lock. Twenty simultaneous payments can't spend more than the budget. With the lock removed, the same test spent 1,800 of a 1,000 budget." },
+      { title: "Safe when the provider goes quiet", body: "If the provider's reply is lost, the money stays reserved and a background job retries with the same idempotency key, so the provider can recognise the retry and not pay twice." },
+      { title: "Tamper-evident audit log", body: "Each entry carries a keyed hash that covers the entry before it. The demo edits an old entry directly in the database, and the check finds it." },
+      { title: "A stop button for the user", body: "The user can freeze an agent or revoke a mandate. A frozen agent is refused even if its key and mandate are still valid." },
+    ],
+    features: [
+      "Signed spending mandates with payee, amount and budget limits",
+      "Protection against replayed and altered requests",
+      "Human approval tied to one exact payment",
+      "Idempotent payments with automatic reconciliation",
+      "Scan for injected instructions that can only add caution",
+      "One-click demo of every attack, with and without the gateway",
+    ],
+    highlight: {
+      title: "What it can't do yet",
+      points: [
+        "It can't spot a believable overcharge. A clean-looking invoice from an approved payee, below every limit, is still paid. The limits only cap the loss, and the demo shows this openly.",
+        "The demo agent is a script, not a real AI model. Testing with a real model is the next step.",
+        "Users, agents and payees are created by the demo. There is no way to register them yet.",
+      ],
+    },
+    gallery: [
+      { image: agentGatewayLimits, title: "Known gap and normal payments", body: "The one attack that still gets through, shown next to the ordinary payments that must keep working." },
+      { image: agentGatewayAudit, title: "Audit log", body: "Every decision with its reason. Here an old entry was edited in the database, and the check caught it." },
     ],
   },
 ];

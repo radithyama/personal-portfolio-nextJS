@@ -52,17 +52,19 @@ export default function ProjectDetail({
           <h1 className="text-gradient pb-1 text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
           <p className="text-lg text-zinc-600 sm:text-xl dark:text-zinc-400">{p.tagline}</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href={p.live.href} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "primary" })}>
-              <ExternalLink />
-              {p.live.label}
-            </a>
+            {p.live && (
+              <a href={p.live.href} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "primary" })}>
+                <ExternalLink />
+                {p.live.label}
+              </a>
+            )}
             {p.source ? (
               <a href={p.source} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "secondary" })}>
                 <FaGithub />
                 View the source
               </a>
             ) : (
-              <Link href="#contact" className={buttonVariants({ variant: "secondary" })}>
+              <Link href="#contact" className={buttonVariants({ variant: p.live ? "secondary" : "primary" })}>
                 <Mail />
                 Ask me about it
               </Link>
@@ -71,7 +73,7 @@ export default function ProjectDetail({
         </header>
 
         <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority expandable
-          url={p.live.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+          url={p.live?.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           sizes="(min-width: 1024px) 976px, 100vw" className="enter-late mb-16" />
 
         {p.metrics && (

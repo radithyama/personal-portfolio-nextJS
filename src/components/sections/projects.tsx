@@ -26,15 +26,15 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeading
           eyebrow="More projects"
-          title="Five more projects, each one live"
-          description="From a serverless forensics pipeline to an AI travel planner, each designed and shipped end to end."
+          title="Six more projects, built end to end"
+          description="From a serverless forensics pipeline to a security gateway for AI agents that make payments."
         />
 
         {/* Featured: shown big, screenshot beside the story */}
         <div className="space-y-12">
           {featured.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="group grid-12 items-start gap-y-6">
-              <BrowserFrame src={p.image} alt={`${p.title} screenshot`} url={host(p.live.href)} crop
+              <BrowserFrame src={p.image} alt={`${p.title} screenshot`} url={p.live && host(p.live.href)} crop
                 sizes="(min-width: 768px) 600px, 100vw" className="md:col-span-6" />
               <div className="space-y-3 md:col-span-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400">{p.category} · {p.year}</p>

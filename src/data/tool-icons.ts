@@ -10,6 +10,7 @@ const icons: Record<string, string> = {
   "Google Cloud": "google-cloud",
   "GitHub Actions": "github-actions",
   "Java 21": "java",
+  "Spring Boot": "spring",
   "Spring Boot WebFlux": "spring",
   Python: "python",
   "Cloud Run": "google-cloud-run",
