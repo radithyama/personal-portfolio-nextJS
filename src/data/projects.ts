@@ -41,7 +41,6 @@ export type Project = {
   features: string[];
   highlight?: { title: string; body?: string; points?: string[] };
   extras?: { title: string; body?: string; points?: string[] }[];
-  featured?: boolean;
   /** Plain-language framing of the problem, for non-technical readers */
   problem?: string;
   metrics?: { value: string; label: string }[];
@@ -64,7 +63,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "uldpulse",
-    featured: true,
     title: "ULDPulse",
     tagline:
       "Real-time air-cargo tracking: event-driven Go microservices with chaos-tested delivery and SOC-ready security telemetry.",
@@ -131,7 +129,6 @@ export const projects: Project[] = [
   },
   {
     slug: "memory-forensics-triage",
-    featured: true,
     title: "Memory Forensics Triage API",
     tagline:
       "Upload a memory image, analyse it with Volatility 3 in an isolated serverless worker, and get an interactive process tree with automated anomaly triage.",
@@ -304,9 +301,8 @@ export const projects: Project[] = [
     category: "Data Science",
     type: "Data Dashboard",
     year: "2024",
-    status: "Live",
+    status: "Demo paused",
     tech: ["R", "Shiny", "ggplot2", "Plotly", "Leaflet", "DT", "dplyr"],
-    live: { label: "Open the dashboard", href: "https://radithyama.shinyapps.io/home/" },
     about: [
       "The USA Electric Vehicle Dashboard is an interactive data visualization application built using R Shiny, designed to provide comprehensive insights into the electric vehicle landscape across the United States. This dashboard transforms complex EV adoption data into intuitive, interactive visualizations.",
       "The application leverages real-world datasets to showcase trends in electric vehicle registrations, geographic distribution, manufacturer market share, and temporal patterns in EV adoption. Users can explore data through multiple interactive filters and visualization types, making it an invaluable tool for researchers, policymakers, and industry professionals.",
@@ -351,13 +347,11 @@ export const projects: Project[] = [
     category: "Learning / Fun",
     type: "Game / Web Application",
     year: "2024",
-    status: "Live",
+    status: "Demo paused",
     tech: ["Next.js", "React", "JavaScript", "TailwindCSS"],
-    live: { label: "Play Snake Game", href: "https://snake.radithyama.app/" },
     about: [
       "Snake Game is a web-based recreation of the classic arcade game. The project was built to practice coding logic, state management, and interactive UI design. The player controls a snake that moves around the board, eats food to grow longer, and must avoid colliding with itself or the walls.",
       "The game features smooth controls, a responsive grid, and a simple scoring system. It is a great exercise for learning about game loops, keyboard events, collision detection, and dynamic rendering in web development.",
-      "Try to beat your high score and challenge your friends! The project is open source and available for anyone interested in learning or improving their coding skills.",
     ],
     features: [
       "Classic snake movement and growth mechanics",
@@ -380,7 +374,6 @@ export const projects: Project[] = [
   },
   {
     slug: "agent-payment-gateway",
-    featured: true,
     title: "AI Agent Payment Gateway",
     tagline:
       "A security gateway between AI agents and a payment provider. It assumes the agent can be hijacked, and limits what a hijacked agent can do with money.",
@@ -446,7 +439,6 @@ export const projects: Project[] = [
   },
   {
     slug: "satpam",
-    featured: true,
     title: "Satpam: Malicious Package Guard",
     tagline:
       "Opens every Maven, Gradle and npm package before your build can run it, and blocks it if the code inside shows signs of malware.",
@@ -547,3 +539,10 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+const pick = (...slugs: string[]) => projects.filter((p) => slugs.includes(p.slug)).sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
+
+// The home page's groups, in the order shown. ULDPulse has its own walkthrough section.
+export const securityProjects = pick("satpam", "agent-payment-gateway", "memory-forensics-triage");
+export const otherProjects = pick("planit", "musawarah");
+export const earlierProjects = pick("shiny-app", "snake-game");

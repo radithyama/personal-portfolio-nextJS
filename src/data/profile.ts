@@ -7,9 +7,9 @@ export const profile = {
   role: "Backend Engineer",
   email: "radithyamirza00@gmail.com",
   currently: "Building Wondr by BNI",
-  headline: "Backend engineer for digital banking",
+  headline: "Backend engineer in payments, specialising in application security",
   intro:
-    "I build the backend behind Wondr by BNI's QRIS, NFC and transfer payments, and research how to make the software supply chain more secure.",
+    "I build the backend behind Wondr by BNI's QRIS, NFC and transfer payments. I also build security tools that block malicious packages and limit what a hijacked AI agent can spend.",
 };
 
 export const socials: { label: string; href: string; icon: IconType }[] = [
@@ -28,7 +28,7 @@ export const about = {
   engineering:
     "I design and run backend services for payments: Java and Spring Boot APIs, Kafka event streams, and containers on Kubernetes across Google Cloud and AWS. I also build the React and Next.js screens and mobile apps that sit on top of them.",
   security:
-    "I'm pursuing a Master of Cybersecurity at Monash University. My research looks at secure software development, especially zero-day exposure and the risk hidden in third-party dependencies, so the systems I ship stay safe after release.",
+    "I completed a Master of Cybersecurity at Monash University in December 2026. My research looks at secure software development, especially zero-day exposure and the risk hidden in third-party dependencies, so the systems I ship stay safe after release.",
 };
 
 // Tools shown with their real marks; icon files live in public/icons (fetched by taste-skill icons.mjs)
@@ -85,7 +85,7 @@ export const snapshot: { key: string; value: string }[] = [
   { key: "builds", value: "Payments: QRIS, NFC, transfers" },
   { key: "stack", value: "Java · Spring Boot · Kafka" },
   { key: "ships_on", value: "Docker · K8s · GCP · AWS" },
-  { key: "studying", value: "M. Cybersecurity @ Monash" },
+  { key: "degree", value: "M. Cybersecurity, Monash (2026)" },
   { key: "research", value: "Secure SDLC · dependency risk" },
   { key: "based_in", value: "Jakarta, Indonesia" },
 ];

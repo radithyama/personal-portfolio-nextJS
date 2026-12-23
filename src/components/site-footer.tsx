@@ -14,11 +14,11 @@ export default function SiteFooter() {
         <div className="md:col-span-6">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400">Contact</p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
-            Hiring for backend or payments work? <span className="text-zinc-500 dark:text-zinc-400">Let&apos;s talk.</span>
+            Hiring for payments or security work? <span className="text-zinc-500 dark:text-zinc-400">Let&apos;s talk.</span>
           </h2>
           <p className="mt-4 max-w-xl text-lg md:mt-6 text-zinc-600 dark:text-zinc-400">
-            I&apos;m open to backend and payments engineering roles, and to research collaborations on secure software
-            development. Email reaches me fastest.
+            I&apos;m open to backend, payments and application security roles, and to research collaborations on secure
+            software development. Email reaches me fastest.
           </p>
           <div className="mt-6 flex flex-col gap-3 md:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
             <a href={`mailto:${profile.email}`} className={buttonVariants({ variant: "primary" })}>

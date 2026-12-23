@@ -34,7 +34,7 @@ const html = `
   <div class="mo-pc__text">
     <div class="space-y-3">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400">Projects · ULDPulse</p>
-      <h2 id="projects-h" class="text-3xl font-semibold tracking-tight sm:text-4xl">How a scan travels through ULDPulse</h2>
+      <h2 id="uldpulse-h" class="text-3xl font-semibold tracking-tight sm:text-4xl">How a scan travels through ULDPulse</h2>
       <a href="/projects/uldpulse" class="group inline-flex h-11 items-center gap-1 font-semibold text-cyan-800 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current dark:text-cyan-400">Read the ULDPulse case study <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">→</span></a>
     </div>
     <ol class="mo-pc__steps">
@@ -53,7 +53,7 @@ const html = `
 
 export default function UldpulseWalkthrough() {
   return (
-    <section id="projects" data-moment="pinned-chapters" aria-labelledby="projects-h"
+    <section id="uldpulse" data-moment="pinned-chapters" aria-labelledby="uldpulse-h"
       className="walkthrough border-t border-zinc-200 bg-zinc-50 pb-16 pt-20 md:pb-20 md:pt-24 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="wrap mo-pc__grid" dangerouslySetInnerHTML={{ __html: html }} />
     </section>

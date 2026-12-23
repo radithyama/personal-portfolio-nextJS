@@ -9,8 +9,8 @@ import "./globals.css";
 const inter = Inter({subsets: ["latin"]});
 
 const description =
-  "Backend engineer at Bank Negara Indonesia building Wondr's payment systems, and Master of Cybersecurity candidate at Monash University.";
-const title = "Radithya Mirza: backend engineer for digital banking";
+  "Backend engineer at Bank Negara Indonesia building Wondr's payment systems, with a Master of Cybersecurity from Monash University.";
+const title = "Radithya Mirza: backend engineer in payments and application security";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://radithyama.site"),

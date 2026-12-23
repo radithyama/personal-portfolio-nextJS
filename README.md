@@ -16,7 +16,7 @@ Radithya's personal portfolio website, built with Next.js 15 (App Router), React
 │   ├── app/                      # Routes: home page + /projects/[slug] (statically generated)
 │   ├── assets/images/            # Portrait and project screenshots (static imports)
 │   ├── components/
-│   │   ├── sections/             # Home page sections: hero, about, experience, expertise, projects, contact
+│   │   ├── sections/             # Home page sections: hero, security projects, about, experience, ULDPulse, more projects, featured
 │   │   ├── project-detail.tsx    # Shared case-study layout for every project page
 │   │   ├── site-header.tsx       # Sticky nav with active-section highlight and scroll progress
 │   │   └── ui/                   # shadcn/ui primitives
