@@ -12,6 +12,9 @@ export const profile = {
     "I build the backend behind Wondr by BNI's QRIS, NFC and transfer payments. I also build security tools that block malicious packages and limit what a hijacked AI agent can spend.",
 };
 
+// The CV is sent on request, so it is not published on the site
+export const cvRequestHref = `mailto:${profile.email}?subject=${encodeURIComponent("CV request")}`;
+
 export const socials: { label: string; href: string; icon: IconType }[] = [
   { label: "GitHub", href: "https://github.com/radithyama", icon: FaGithub },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/radithya-mirza-aribowo/", icon: FaLinkedin },

@@ -1,7 +1,7 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import CopyEmailButton from "@/components/copy-email-button";
 import { buttonVariants } from "@/components/ui/button";
-import { profile, socials } from "@/data/profile";
+import { cvRequestHref, profile, socials } from "@/data/profile";
 
 const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -24,6 +24,10 @@ export default function SiteFooter() {
             <a href={`mailto:${profile.email}`} className={buttonVariants({ variant: "primary" })}>
               <Mail />
               Email me
+            </a>
+            <a href={cvRequestHref} className={buttonVariants({ variant: "secondary" })}>
+              <FileText />
+              Ask for my CV
             </a>
             <CopyEmailButton email={profile.email} />
           </div>

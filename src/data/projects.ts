@@ -283,7 +283,7 @@ export const projects: Project[] = [
     ],
     highlight: {
       title: "Social Impact",
-      body: "Musawarah aims to increase charitable giving consistency by 40% through automated donations, making it easier for individuals to support causes they care about without the burden of remembering to donate manually. The platform has facilitated over $50,000 in donations to various verified charitable organizations.",
+      body: "Musawarah makes it easier for people to support causes they care about, without having to remember to donate each time.",
     },
     extras: [
       {
