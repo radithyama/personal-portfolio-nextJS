@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
   Boxes, CalendarDays, Cloud, Cpu, Database, FileSearch, FileSignature, Fingerprint, Gauge, KeyRound, Landmark, LayoutDashboard, ListTree,
-  Map as MapIcon, Radio, ScanLine, ScrollText, Send, Server, ShieldCheck, Sparkles, Upload, UserCheck,
+  Map as MapIcon, PackageOpen, Radio, Route, ScanLine, ScrollText, Send, Server, ShieldCheck, ShieldX, Sparkles, Terminal, Upload, UserCheck,
 } from "lucide-react";
 import uldpulseOps from "@/assets/images/projects/uldpulse-operations.png";
 import uldpulseNetwork from "@/assets/images/projects/uldpulse-network.png";
@@ -19,6 +19,9 @@ import snakeGame from "@/assets/images/projects/snake-game.png";
 import agentGatewayAttacks from "@/assets/images/projects/agent-gateway-attacks.png";
 import agentGatewayLimits from "@/assets/images/projects/agent-gateway-limits.png";
 import agentGatewayAudit from "@/assets/images/projects/agent-gateway-audit.png";
+import satpamMaven from "@/assets/images/projects/satpam-maven.png";
+import satpamNpmWorm from "@/assets/images/projects/satpam-npm-worm.png";
+import satpamHiddenCode from "@/assets/images/projects/satpam-hidden-code.png";
 
 export type Project = {
   slug: string;
@@ -45,6 +48,16 @@ export type Project = {
   /** Step-by-step data flow, rendered as a diagram */
   flow?: { title: string; intro?: string; steps: { icon: LucideIcon; title: string; tech: string; body: string }[] };
   safeguards?: { title: string; body: string }[];
+  /** Table against similar tools; the first row is this project and is highlighted */
+  comparison?: {
+    title: string;
+    intro: string;
+    columns: string[];
+    rows: { name: string; href?: string; cells: string[] }[];
+    notes: string[];
+  };
+  /** How the project keeps up with a changing threat */
+  upkeep?: { title: string; intro: string; items: { title: string; body: string }[]; note?: string };
   gallery?: { image: StaticImageData; title: string; body: string }[];
 };
 
@@ -429,6 +442,105 @@ export const projects: Project[] = [
     gallery: [
       { image: agentGatewayLimits, title: "Known gap and normal payments", body: "The one attack that still gets through, shown next to the ordinary payments that must keep working." },
       { image: agentGatewayAudit, title: "Audit log", body: "Every decision with its reason. Here an old entry was edited in the database, and the check caught it." },
+    ],
+  },
+  {
+    slug: "satpam",
+    featured: true,
+    title: "Satpam: Malicious Package Guard",
+    tagline:
+      "Opens every Maven, Gradle and npm package before your build can run it, and blocks the ones that behave like malware.",
+    summary:
+      "Reads the code inside Java and npm packages before a build can run them, and shows the evidence behind every block.",
+    image: satpamMaven,
+    category: "Supply Chain Security · Java",
+    type: "Command-line Tool / GitHub Action",
+    year: "2026",
+    status: "Working prototype",
+    tech: ["Java 21", "Maven", "Gradle", "npm", "ASM (bytecode)", "OSV", "SARIF", "GitHub Actions"],
+    problem:
+      "Most of the code in a modern app is written by strangers and downloaded as packages. Attackers use that: they publish a package with a familiar-looking name, or steal a real author's account, and their code runs as soon as a developer builds the project. Lists of known malware only help after somebody has reported the package. For Java those lists are nearly empty: on 23 December 2026 the public OSV database held about 226,000 reports of malicious npm packages and two for Maven.",
+    about: [
+      "Satpam is Indonesian for security guard. It stands between the build and the internet: 'satpam run -- mvn verify' starts a small package server on your own computer, and every download passes through it. Gradle and npm work the same way.",
+      "For Java, it finds the places where a JAR gets itself run, such as Spring auto-configuration, annotation processors and build plugins. From each one it follows the method calls in the bytecode. If they lead to, say, both a download and a new process, the package is refused and the call path is printed as proof.",
+      "The screenshot above shows it stopping a harmless copy of the fake Jackson library that reached Maven Central in December 2025, with the call paths shortened to fit. A year later, that library still wasn't on the OSV list.",
+    ],
+    metrics: [
+      { value: "3", label: "Build tools guarded: Maven, Gradle and npm" },
+      { value: "5 of 668", label: "Popular packages wrongly blocked" },
+      { value: "3 vs 6", label: "False alarms on 296 popular npm packages, next to Datadog GuardDog" },
+      { value: "0", label: "Packages executed while being checked" },
+    ],
+    flow: {
+      title: "How a package is checked",
+      intro: "Every package takes the same path before the build tool receives it.",
+      steps: [
+        { icon: Terminal, title: "The build asks", tech: "Maven · Gradle · npm", body: "The build tool requests a package from Satpam's local server instead of the public registry." },
+        { icon: PackageOpen, title: "Open it safely", tech: "In memory", body: "Satpam downloads the package and reads it in memory, including JARs hidden inside JARs. Nothing in it is run." },
+        { icon: FileSearch, title: "Quick checks", tech: "OSV · names · age", body: "Is it known malware? Does the name imitate a popular package? Is it under 48 hours old? Does an npm release look like a stolen account?" },
+        { icon: Route, title: "Follow the code", tech: "Bytecode · JavaScript", body: "Starting from code that runs by itself, it traces what that code reaches: downloads, new processes, stored passwords or hidden code." },
+        { icon: ShieldX, title: "Deliver or refuse", tech: "Terminal · SARIF", body: "A clean package goes on to the build. A bad one is refused with the evidence, which GitHub's security tab can also display." },
+      ],
+    },
+    safeguards: [
+      { title: "Never runs what it checks", body: "Packages are read as data, in memory. A malicious install script or static initialiser gets no chance to start during the check." },
+      { title: "Refuses what it can't read", body: "If a file can't be inspected, it isn't delivered. A damaged or deliberately confusing archive doesn't slip through." },
+      { title: "A private local server", body: "The server listens only on your own computer, at an address that is new and secret for each run." },
+      { title: "Exceptions need a reason", body: "A team can allow a package it has reviewed, but only for named rules and with a written reason in the project's policy file." },
+    ],
+    features: [
+      "Call-path evidence for every risky Java package",
+      "Spring auto-configuration, annotation processor and build plugin checks",
+      "Lookalike package and publisher names",
+      "npm install scripts, scrambled code and invisible characters",
+      "Known-malware list and minimum release age",
+      "GitHub Action with results in SARIF format",
+    ],
+    comparison: {
+      title: "Where it stands out",
+      intro:
+        "Most of the tools below don't cover Java builds, or rely on lists of packages already known to be bad. Satpam's strength is reading unknown Java packages while the build is downloading them, and showing why it said no.",
+      columns: ["Java builds", "How it judges a package", "Stops the download"],
+      rows: [
+        { name: "Satpam", cells: ["Maven and Gradle", "Reads the code inside, plus known malware, lookalike names and release age", "Yes"] },
+        { name: "Datadog GuardDog", href: "https://github.com/DataDog/guarddog", cells: ["No", "Reads the code inside", "No, it scans and reports"] },
+        { name: "Datadog Supply-Chain Firewall", href: "https://github.com/DataDog/supply-chain-firewall", cells: ["No", "Known-malware lists and threat feeds", "Yes"] },
+        { name: "Aikido Safe Chain", href: "https://github.com/AikidoSec/safe-chain", cells: ["No", "Malware feed and release age", "Yes"] },
+        { name: "Socket Firewall Free", href: "https://docs.socket.dev/docs/socket-firewall-overview", cells: ["Paid version only", "Socket's online analysis service", "Yes"] },
+        { name: "DepGate", href: "https://hayageek.com/stop-bad-packages-at-the-door-an-open-source-firewall-for-your-dependencies/", cells: ["Maven", "Malware feed and policies; detecting new malware is on its roadmap", "Yes"] },
+        { name: "DevGuard", href: "https://docs.devguard.org/how-to-guides/dependency-proxy/", cells: ["Maven", "OSV malware list and rules such as release age", "Yes"] },
+      ],
+      notes: [
+        "Based on each project's own pages, read in December 2026, some through stored copies up to three months old. This isn't a list of every tool, and these products change quickly.",
+        "Only GuardDog 3.2 was run on the same files: 296 popular npm packages that were never used to adjust Satpam's rules. Satpam wrongly blocked 3 and GuardDog raised an alarm for 6. GuardDog doesn't cover Java, where Satpam wrongly blocked 2 of 372.",
+        "The commercial tools have research teams and live threat feeds that Satpam doesn't. It works best as an extra layer for Java teams.",
+      ],
+    },
+    upkeep: {
+      title: "How it keeps up with new evasion tricks",
+      intro:
+        "Satpam doesn't learn by itself. Its rules are written by hand, so every block can be explained, and they improve when a new trick is studied and added.",
+      items: [
+        { title: "It looks for behaviour, not names", body: "A new package can have any name and any disguise, but to do harm by itself it usually has to download something, start a program or read secrets. The rules look for those combinations, so they can catch packages nobody has reported yet." },
+        { title: "Real attacks become test cases", body: "8 of the 28 harmless attack samples recreate published incidents, including the fake Jackson library, the Shai-Hulud npm worm and GlassWorm's invisible code. Every sample is tested again on each build, so a change can't quietly break a check." },
+        { title: "The known-malware list comes from OSV", body: "'satpam update' downloads the latest public OSV list of malicious Maven and npm packages. The GitHub Action does this before every build." },
+        { title: "Blind spots stay visible", body: "Four samples still get past Satpam, such as code that waits for an ordinary method call. They stay in the test suite, marked as missed, to show what to work on next." },
+      ],
+      note:
+        "The rules come from published attack reports, not from a standard. They aren't mapped to MITRE ATT&CK, whose closest entry is T1195.001, Compromise Software Dependencies and Development Tools.",
+    },
+    highlight: {
+      title: "What it can't do yet",
+      points: [
+        "It can't see harmful code that runs only when your app calls an ordinary method, or names that are assembled while the program runs.",
+        "It flagged 24 of 28 attack samples, but they were made for this project and the rules were adjusted on them. That isn't a real-world catch rate. Testing on real malicious packages, read but never run, is the next step.",
+        "A few honest packages, such as cypress and nx, are blocked because they really do download and start programs. They need a reviewed exception.",
+        "Private registries that need a password aren't supported yet.",
+      ],
+    },
+    gallery: [
+      { image: satpamNpmWorm, title: "A token-stealing npm worm", body: "A harmless recreation of an npm worm. The report shows that its install script reads the npm token, uses the network and can publish or change repositories." },
+      { image: satpamHiddenCode, title: "Three hiding places", body: "An annotation processor that steals AWS keys while the project compiles, a command tucked into a native build file, and a program written in invisible characters." },
     ],
   },
 ];

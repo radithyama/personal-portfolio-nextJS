@@ -26,8 +26,8 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeading
           eyebrow="More projects"
-          title="Six more projects, built end to end"
-          description="From a serverless forensics pipeline to a security gateway for AI agents that make payments."
+          title="Seven more projects, built end to end"
+          description="From a serverless forensics pipeline to a guard that stops malicious packages before a build can run them."
         />
 
         {/* Featured: shown big, screenshot beside the story */}
