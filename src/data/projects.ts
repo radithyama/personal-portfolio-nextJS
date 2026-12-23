@@ -23,6 +23,9 @@ import satpamMaven from "@/assets/images/projects/satpam-maven.png";
 import satpamNpmWorm from "@/assets/images/projects/satpam-npm-worm.png";
 import satpamHiddenCode from "@/assets/images/projects/satpam-hidden-code.png";
 
+/** Something the project refuses: the stages (from 0) that flag it and the one that stops it */
+type FlowBlocked = { flaggedAt: number[]; stoppedAt: number; note: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -45,7 +48,7 @@ export type Project = {
   problem?: string;
   metrics?: { value: string; label: string }[];
   /** Step-by-step data flow, rendered as a diagram */
-  flow?: { title: string; intro?: string; steps: { icon: LucideIcon; title: string; tech: string; body: string }[] };
+  flow?: { title: string; intro?: string; steps: { icon: LucideIcon; title: string; tech: string; body: string }[]; blocked?: FlowBlocked };
   safeguards?: { title: string; body: string }[];
   /** Table against similar tools; the first row is this project and is highlighted */
   comparison?: {
@@ -401,6 +404,7 @@ export const projects: Project[] = [
     flow: {
       title: "How a payment is checked",
       intro: "Every request goes through the same checks before any money moves.",
+      blocked: { flaggedAt: [], stoppedAt: 3, note: "In red: an invoice with swapped bank details. The account isn't the one registered for that payee, so no money moves." },
       steps: [
         { icon: Fingerprint, title: "Who is asking?", tech: "Ed25519 · RFC 9421", body: "The agent signs each request. A signature expires within minutes and works only once, so a copied or altered request is refused." },
         { icon: FileSignature, title: "What did the user allow?", tech: "Signed mandate · ES256", body: "The mandate must be signed by the user, still valid, and made for this exact agent. An agent can't write or borrow one." },
@@ -466,6 +470,7 @@ export const projects: Project[] = [
     flow: {
       title: "How a package is checked",
       intro: "Every package takes the same path before the build tool receives it.",
+      blocked: { flaggedAt: [2, 3], stoppedAt: 4, note: "In red: a copy of the fake Jackson library. Its name and its code both give it away, so the build never receives it." },
       steps: [
         { icon: Terminal, title: "The build asks", tech: "Maven · Gradle · npm", body: "The build tool requests a package from Satpam's local server instead of the public registry." },
         { icon: PackageOpen, title: "Open it safely", tech: "In memory", body: "Satpam downloads the package and reads it in memory, including JARs hidden inside JARs. Nothing in it is run." },

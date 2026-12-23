@@ -18,8 +18,11 @@ export default function SecurityProjects() {
         <div className="grid-12 gap-y-10">
           {securityProjects.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="group block space-y-4 md:col-span-4">
-              <BrowserFrame src={p.image} alt={`${p.title} screenshot`} crop
-                sizes="(min-width: 768px) 400px, 100vw" />
+              <div data-scan className="relative overflow-hidden rounded-xl">
+                <BrowserFrame src={p.image} alt={`${p.title} screenshot`} crop
+                  sizes="(min-width: 768px) 400px, 100vw" />
+                <span aria-hidden className="scan-line" />
+              </div>
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-800 dark:text-cyan-400">{p.category}</p>
                 <ProjectTitle>{p.title}</ProjectTitle>
