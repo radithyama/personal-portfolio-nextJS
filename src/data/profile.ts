@@ -75,7 +75,7 @@ export const experience = [
 ];
 
 export const education = [
-  { period: "2024 – 2026", degree: "Master of Cybersecurity", school: "Monash University", detail: "GPA 3.50 / 4.00" },
+  { period: "2024 – 2026", degree: "Master of Cybersecurity", school: "Monash University", detail: "GPA 3.375 / 4.00" },
   { period: "2020 – 2024", degree: "Bachelor of Science, Computer Science", school: "BINUS University", detail: "GPA 3.64 / 4.00" },
 ];
 
