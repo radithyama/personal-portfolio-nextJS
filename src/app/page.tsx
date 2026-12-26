@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/hero";
 import SecurityProjects from "@/components/sections/security-projects";
+import SambungShowcase from "@/components/sections/sambung-showcase";
 import About from "@/components/sections/about";
 import Experience from "@/components/sections/experience";
 import Projects from "@/components/sections/projects";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <Hero />
       <SecurityProjects />
+      <SambungShowcase />
       <About />
       <Experience />
       <UldpulseWalkthrough />

@@ -13,6 +13,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // A short address for a CV: radithyama.site/sambung
+  async redirects() {
+    return [{ source: "/sambung", destination: "/projects/sambung", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

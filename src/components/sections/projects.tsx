@@ -4,7 +4,7 @@ import ProjectTitle from "@/components/project-title";
 import SectionHeading from "@/components/section-heading";
 import { earlierProjects, otherProjects } from "@/data/projects";
 
-// Everything that is neither security work (its own section, after the hero) nor ULDPulse
+// Everything that is neither security work (its own section, after the hero) nor Sambung nor ULDPulse
 export default function Projects() {
   return (
     <section id="more-projects" className="screen border-b border-zinc-200 dark:border-zinc-900">
