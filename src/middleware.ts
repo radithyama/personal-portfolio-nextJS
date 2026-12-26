@@ -31,5 +31,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Pages only: static files and generated images don't run scripts
-  matcher: ["/((?!_next/static|_next/image|icons/|moments/|favicon.ico|opengraph-image|robots.txt|sitemap.xml).*)"],
+  matcher: ["/((?!_next/static|_next/image|icons/|moments/|videos/|favicon.ico|opengraph-image|robots.txt|sitemap.xml).*)"],
 };

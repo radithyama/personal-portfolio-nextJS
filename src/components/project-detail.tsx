@@ -4,6 +4,7 @@ import { FaGithub } from "react-icons/fa";
 import BrowserFrame from "@/components/browser-frame";
 import ComparisonTable from "@/components/comparison-table";
 import FlowDiagram from "@/components/flow-diagram";
+import ProjectVideo from "@/components/project-video";
 import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/data/projects";
 import { toolIcon } from "@/data/tool-icons";
@@ -73,9 +74,13 @@ export default function ProjectDetail({
           </div>
         </header>
 
-        <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority expandable
-          url={p.live?.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-          sizes="(min-width: 1024px) 976px, 100vw" className="enter-late mb-16" />
+        {p.video ? (
+          <ProjectVideo video={p.video} priority chapters sizes="(min-width: 1280px) 1216px, 100vw" className="enter-late mb-16" />
+        ) : (
+          <BrowserFrame src={p.image} alt={`${p.title} screenshot`} priority expandable
+            url={p.live?.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            sizes="(min-width: 1024px) 976px, 100vw" className="enter-late mb-16" />
+        )}
 
         {p.metrics && (
           <dl className="mb-16 grid grid-cols-2 divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 lg:grid-cols-4 lg:divide-x dark:divide-zinc-800 dark:border-zinc-800">

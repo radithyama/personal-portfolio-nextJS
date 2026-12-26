@@ -1,9 +1,13 @@
 import type { StaticImageData } from "next/image";
 import type { LucideIcon } from "lucide-react";
 import {
-  Boxes, CalendarDays, Cloud, Cpu, Database, FileSearch, FileSignature, Fingerprint, Gauge, KeyRound, Landmark, LayoutDashboard, ListTree,
+  AppWindow, Boxes, CalendarDays, Cloud, Cpu, Database, FileSearch, FileSignature, Fingerprint, Gauge, GitMerge, KeyRound, Landmark, LayoutDashboard, ListTree,
   Map as MapIcon, PackageOpen, Radio, Route, ScanLine, ScrollText, Send, Server, ShieldCheck, ShieldX, Sparkles, Terminal, Upload, UserCheck,
 } from "lucide-react";
+import sambungIndonesian from "@/assets/images/projects/sambung-indonesian.png";
+import sambungOffline from "@/assets/images/projects/sambung-offline.png";
+import sambungPoster from "@/assets/images/projects/sambung-poster.png";
+import sambungSearch from "@/assets/images/projects/sambung-search.png";
 import uldpulseOps from "@/assets/images/projects/uldpulse-operations.png";
 import uldpulseNetwork from "@/assets/images/projects/uldpulse-network.png";
 import uldpulseSoc from "@/assets/images/projects/uldpulse-soc.png";
@@ -26,12 +30,23 @@ import satpamHiddenCode from "@/assets/images/projects/satpam-hidden-code.png";
 /** Something the project refuses: the stages (from 0) that flag it and the one that stops it */
 type FlowBlocked = { flaggedAt: number[]; stoppedAt: number; note: string };
 
+/** A demo film in public/videos. Chapter times are in seconds. */
+export type ProjectVideo = {
+  src: string;
+  poster: StaticImageData;
+  title: string;
+  length: string;
+  chapters: { at: number; label: string }[];
+};
+
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
   summary: string;
   image: StaticImageData;
+  /** Shown at the top of the project page in place of the image */
+  video?: ProjectVideo;
   category: string;
   type: string;
   year: string;
@@ -64,6 +79,96 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "sambung",
+    title: "Sambung",
+    tagline:
+      "Offline-first desktop team chat: keep working without a connection, merge cleanly when you're back, and turn promises into tasks.",
+    summary:
+      "A desktop chat app that works offline, merges two people's edits to the same task, and suggests tasks from what the team says.",
+    image: sambungOffline,
+    video: {
+      src: "/videos/sambung-demo.mp4",
+      poster: sambungPoster,
+      title: "Sambung demo, two teammates in a sprint",
+      length: "1:22",
+      chapters: [
+        { at: 3, label: "A sprint check-in between two people" },
+        { at: 17, label: "The app spots a task, its owner and its deadline" },
+        { at: 24, label: "Budi loses his connection and keeps working" },
+        { at: 32, label: "Both of them edit the same task" },
+        { at: 42, label: "Back online: both changes survive" },
+        { at: 52, label: "A task found in Indonesian" },
+        { at: 60, label: "Searching every message" },
+        { at: 67, label: "Language, dark mode and text size" },
+      ],
+    },
+    category: "Desktop · Offline-first",
+    type: "Desktop App / Real-time Server",
+    year: "2026",
+    status: "Open source",
+    tech: ["Electron", "React", "TypeScript", "SQLite", "WebSockets", "Node.js", "Fastify", "PostgreSQL", "Playwright", "GitHub Actions"],
+    source: "https://github.com/radithyama/sambung",
+    problem:
+      "Chat apps assume you are always connected. On a train or a weak office network, messages hang, edits get lost, and two people changing the same thing overwrite each other. And when someone writes “I'll send it by Friday”, that promise scrolls away and nobody tracks it. Sambung, Indonesian for “connect”, keeps working through all of that.",
+    about: [
+      "Sambung is a desktop chat app built with Electron, React and TypeScript, with its own real-time server. Everything you read and write lives in a SQLite database on your computer first, so opening a conversation, searching and editing never wait for the network.",
+      "Changes made offline wait in a queue and are sent in order when the connection returns. If two people changed the same task in the meantime, each field merges on its own: one person's new title and the other's new deadline are both kept.",
+      "A background worker reads new messages in English and Indonesian and suggests a task with an owner and a due date. It never creates one by itself. Someone always has to accept.",
+    ],
+    metrics: [
+      { value: "3 ms", label: "To search 100,000 messages in the local database" },
+      { value: "200", label: "Shuffled edit histories in one test, all merging to the same result" },
+      { value: "75", label: "Automated tests, 11 of them driving the real app" },
+      { value: "2", label: "Systems the app is tested on with every push: Windows and Linux" },
+    ],
+    flow: {
+      title: "How a message survives a lost connection",
+      intro: "Every change takes the same path, online or offline. Without a connection it simply waits at step three.",
+      steps: [
+        { icon: AppWindow, title: "Interface", tech: "React · sandboxed", body: "The screen has no access to files or the network. It asks the main process for everything through a small, typed bridge." },
+        { icon: Database, title: "Local database", tech: "SQLite", body: "The change and the instruction to send it are saved in one transaction, so neither can exist without the other. The screen updates at once." },
+        { icon: ListTree, title: "Outbox", tech: "Sync engine", body: "Waiting changes are sent in order when there is a connection. Each has its own id, so sending one twice after a dropped connection does no harm." },
+        { icon: Server, title: "Server", tech: "Fastify · WebSockets", body: "Checks who you are and which channels you belong to, then applies each change once." },
+        { icon: ScrollText, title: "Event log", tech: "PostgreSQL", body: "Every change gets the next number in one ordered log. Each app remembers the last number it saw and asks for the rest." },
+        { icon: GitMerge, title: "Merge", tech: "CRDT", body: "Every field of a task remembers when it was last changed. All copies end up the same, in whatever order the edits arrive." },
+      ],
+    },
+    safeguards: [
+      { title: "Nothing written is lost", body: "Unsent messages survive closing the app. If the server refuses one, it stays on screen with its text and a choice to try again or remove it." },
+      { title: "A locked-down desktop app", body: "The interface runs in a sandbox under a strict content security policy. The main process checks where every call came from and what is in it, and the sign-in token is encrypted with the system's own key store." },
+      { title: "AI that only suggests", body: "Chat text reaches the model as data, never as instructions. Its answer is validated, it can't assign people outside the channel, and chat carries on if it fails. Without an API key, built-in rules do the job." },
+      { title: "Wrong clocks can't win", body: "The app corrects for a computer whose clock is off, and the server refuses edits dated in the future, which would otherwise beat every later change." },
+    ],
+    features: [
+      "Live messages, typing and who's online",
+      "Full-text search that works offline",
+      "Suggested tasks with owner and due date",
+      "Notifications and links to a message",
+      "English and Indonesian, four text sizes, dark mode",
+      "Full keyboard use and automated WCAG 2.2 AA checks",
+    ],
+    highlight: {
+      title: "What it can't do yet",
+      points: [
+        "Signing up, managing channels and sending files aren't built. It comes with sample people to try.",
+        "The local database isn't encrypted, and messages aren't end-to-end encrypted.",
+        "The built-in task rules reach 95% precision and 87% recall on 50 labelled messages. They were written with those messages in view, so real conversations will score lower.",
+        "The installer isn't code-signed, and macOS is untested.",
+      ],
+    },
+    gallery: [
+      { image: sambungOffline, title: "Working offline", body: "Unsent messages hang on a dashed thread, so you can always tell what has been sent. The yellow card is a suggested task." },
+      { image: sambungIndonesian, title: "Indonesian and dark mode", body: "The whole interface is translated. The colours come from indigo and turmeric, the dyes of Javanese batik." },
+      { image: sambungSearch, title: "Search", body: "Results appear while you type, from the copy on your own computer." },
+    ],
+    extras: [
+      {
+        title: "Try it yourself",
+        body: "Clone the repository and follow the README. It needs only Node.js, and opens as two different people side by side.",
+      },
+    ],
+  },
   {
     slug: "uldpulse",
     title: "ULDPulse",
@@ -548,7 +653,7 @@ export const getProject = (slug: string) => projects.find((p) => p.slug === slug
 
 const pick = (...slugs: string[]) => projects.filter((p) => slugs.includes(p.slug)).sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug));
 
-// The home page's groups, in the order shown. ULDPulse has its own walkthrough section.
+// The home page's groups, in the order shown. Sambung and ULDPulse have their own sections.
 export const securityProjects = pick("satpam", "agent-payment-gateway", "memory-forensics-triage");
 export const otherProjects = pick("planit", "musawarah");
 export const earlierProjects = pick("shiny-app", "snake-game");

@@ -18,7 +18,7 @@ const nav = [
 ];
 
 // Later project sections on the home page also count as "Projects"
-const partOf: Record<string, string> = { uldpulse: "projects", "more-projects": "projects" };
+const partOf: Record<string, string> = { sambung: "projects", uldpulse: "projects", "more-projects": "projects" };
 
 export default function SiteHeader() {
   const pathname = usePathname();
